@@ -18,11 +18,16 @@ pub fn min_window(s: &str, t: &str) -> String {
     let sb = s.bytes();
     let mut l = 0;
     let mut r = 0;
+    let mut missing = sb.len();
 
     for i in 0..sb.len() {
         let b = sb[i] as usize;
         if chars_count.contains_key(&b) {
-            *chars_count.entry(b).or_insert(0) -= 1;
+            let count = chars_count.entry(b).or_insert(0);
+            *count -= 1;
+            if count >= 0{
+                missing -= 1;
+            }
             r += 1;
         }
     }
