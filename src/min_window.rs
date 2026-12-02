@@ -25,7 +25,7 @@ pub fn min_window(s: &str, t: &str) -> String {
         if chars_count.contains_key(&b) {
             let count = chars_count.entry(b).or_insert(0);
             *count -= 1;
-            if count >= 0{
+            if count > 0{
                 missing -= 1;
             }
             r += 1;
