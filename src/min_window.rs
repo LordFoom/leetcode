@@ -19,15 +19,24 @@ pub fn min_window(s: &str, t: &str) -> String {
     let mut l = 0;
     let mut r = 0;
     let mut missing = sb.len();
+    let mut curr_smallest = String::new();
 
     for i in 0..sb.len() {
         let b = sb[i] as usize;
         if chars_count.contains_key(&b) {
             let count = chars_count.entry(b).or_insert(0);
-            *count -= 1;
-            if count >= 0{
+            if count > 0{
                 missing -= 1;
             }
+            *count -= 1;
+            if missing <= 0 {
+                //save this string if it is the smallest
+                //move left pointer
+                //check if still substring
+                //if not increment missing 
+                //add the character immediately before left pointer (the "removed" one)
+            }
+            if missing <
             r += 1;
         }
     }
