@@ -1,7 +1,8 @@
 use std::collections::HashMap;
+use anyhow::Result;
 ///Given s and t, return the shortest substring of s that contains every character of t,
 ///duplicates included. Return "" if there isn’t one. Assume the answer is unique.
-pub fn min_window(s: &str, t: &str) -> String {
+pub fn min_window(s: &str, t: &str) -> Result<String> {
 
     if s.len() < t.len() {
         return String::new()
@@ -20,28 +21,42 @@ pub fn min_window(s: &str, t: &str) -> String {
     let mut r = 0;
     let mut missing = sb.len();
     let mut curr_smallest = String::new();
+    let mut curr_string = String::new();
+    let length = sb.len();
 
-    for i in 0..sb.len() {
-        let b = sb[i] as usize;
+    loop {
+        //-1 means we have gone cray cray
+        let b = sb.nth(r)?;
         if chars_count.contains_key(&b) {
             let count = chars_count.entry(b).or_insert(0);
-            if count > 0{
+            if *count > 0{
                 missing -= 1;
             }
             *count -= 1;
             if missing <= 0 {
                 //save this string if it is the smallest
+                if curr_string.len() < curr_smallest.len() {
+                    curr_smallest = curr_string;
+                }
                 //move left pointer
+                l += 1;
+                //remove previous letter and re-add it to chars_count 
+                
                 //check if still substring
                 //if not increment missing 
                 //add the character immediately before left pointer (the "removed" one)
             }
-            if missing <
             r += 1;
+        }
+        if r>=length {
+            break;
+        }
+        if l > r {
+            panic!("")
         }
     }
 
-    s[l..r];
+    s[l..r].to_string()
 
 
     // let curr_chars_count = chars_count.len();
