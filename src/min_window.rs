@@ -32,6 +32,7 @@ pub fn min_window(s: &str, t: &str) -> Result<String> {
             if *count > 0{
                 missing -= 1;
             }
+            curr_string.push(b);  
             *count -= 1;
             if missing == 0 {
                 //save this string if it is the smallest
