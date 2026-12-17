@@ -56,10 +56,13 @@ pub fn min_window(s: &str, t: &str) -> Result<String> {
                         missing += 1;
                     }
                 }                 //move left pointer
-                l += 1;
+                if l > r {
+                    l += 1;
+                }
                 
+            }else{
+                r += 1;
             }
-            r += 1;
         }else {
             r+= 1;
         }
