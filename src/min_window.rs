@@ -24,7 +24,7 @@ pub fn min_window(s: &str, t: &str) -> Result<String> {
     let mut missing = t.len();
     let mut l_min = 0;
     let mut r_min = 0;
-    let mut curr_smallest = String::new();
+    let mut min_len = usize::MAX;
     let mut curr_string = String::new();
 
     loop {
@@ -35,19 +35,18 @@ pub fn min_window(s: &str, t: &str) -> Result<String> {
             if *count > 0{
                 missing -= 1;
             }
-            curr_string.push(b as char);  
             *count -= 1;
             //we have all the characters
-            if missing == 0 {
+            while missing == 0 {
+                let win_len = r-l+1;//you used to call me on your cellphone
                 //save this string if it is the smallest
                 //okay this can become the two pointers....
-                //
-                if (l_min..r_min).len() > (l..r).len(){
-                    l_min=l; r_min=r;
+                
+                if win_len < min_len {
+                    l_min=l;
+                    r_min=r; 
+                    min_len=win_len;
                 }
-                // if curr_smallest.is_empty() || (curr_string.len() < curr_smallest.len()) {
-                //     curr_smallest = curr_string.clone();
-                // }
                 //remove previous letter and re-add it to chars_count 
                 let prev_byte = *sb.get(l).ok_or_else(|| anyhow!("no byte at {}", l))?;
                 if let Some(prev_char_count) = chars_count.get_mut(&prev_byte) {
@@ -56,14 +55,11 @@ pub fn min_window(s: &str, t: &str) -> Result<String> {
                         missing += 1;
                     }
                 }                 //move left pointer
-                if l > r {
-                    l += 1;
-                }
-                
-            }else{
+                l += 1;
+            } /*else {
                 r += 1;
-            }
-        }else {
+            }*/
+        } else {
             r+= 1;
         }
         if r>= length{
@@ -74,7 +70,7 @@ pub fn min_window(s: &str, t: &str) -> Result<String> {
         }
     }
 
-    Ok(s[l..r].to_string())
+    Ok(s[l_min..r_min].to_string())
 
 
 }
