@@ -25,7 +25,6 @@ pub fn min_window(s: &str, t: &str) -> Result<String> {
     let mut l_min = 0;
     let mut r_min = 0;
     let mut min_len = usize::MAX;
-    let mut curr_string = String::new();
 
     loop {
         let b = *sb.get(r).ok_or_else(|| anyhow!("index {r} out of bounds"))?;
@@ -44,11 +43,11 @@ pub fn min_window(s: &str, t: &str) -> Result<String> {
                 
                 if win_len < min_len {
                     l_min=l;
-                    r_min=r; 
+                    r_min=r+1; 
                     min_len=win_len;
                 }
                 //remove previous letter and re-add it to chars_count 
-                let prev_byte = *sb.get(l).ok_or_else(|| anyhow!("no byte at {}", l))?;
+                let prev_byte = sb[l];
                 if let Some(prev_char_count) = chars_count.get_mut(&prev_byte) {
                     *prev_char_count +=1;
                     if *prev_char_count  > 0 {
@@ -59,9 +58,8 @@ pub fn min_window(s: &str, t: &str) -> Result<String> {
             } /*else {
                 r += 1;
             }*/
-        } else {
-            r+= 1;
-        }
+        } 
+        r+= 1;
         if r>= length{
             break;
         }
