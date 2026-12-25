@@ -1,18 +1,37 @@
+pub enum NodeStatus{
+    Unvisited, Visited, Done,
+}
 //There are n courses labelled 0..n. Each pair [a, b]
 //in prereqs means you must take b before a.
 //Return an order that lets you take every course,
 //or an empty Vec if that's impossible because there's a cycle.
 pub fn find_order(n: usize, prereqs: &[[usize; 2]]) -> Vec<usize> {
     let order = Vec::new();
+    let mut adj = vec![Vec::new();n];
+    for &[a,b] in prereqs {
+        adj[b].push(a);
+    }
+    let mut state = vec![Unvisited;n];
     //start with two pointers
-    let mut j = 0;
-    for i in prereqs.len() {
-       j += 2;
-        if prereqs[i] == prereqs[j] {
+    let mut j = 2;
+    for i in 0..adj.len() {
+        
+        //how am i actually going to do this...
+        adj[i] = Visited;
+        if j>=prereqs.len(){
+            j = 0;
+        }
+        j += 2;
+        // cycle baby
+        if adj[j] == Visited {
             return Vec::new();
         }
     }
     order
+}
+
+fn dfs(node: usize, adj: &[Vec<usize>], state: &mut [State], order: &mut Vec<usize>)-> bool {
+
 }
 
 #[cfg(test)]
