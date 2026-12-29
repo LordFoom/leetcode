@@ -1,37 +1,49 @@
-pub enum NodeStatus{
-    Unvisited, Visited, Done,
+#[derive(PartialEq, Clone)]
+pub enum State{
+    Unvisited, Visiting, Done,
 }
 //There are n courses labelled 0..n. Each pair [a, b]
 //in prereqs means you must take b before a.
 //Return an order that lets you take every course,
 //or an empty Vec if that's impossible because there's a cycle.
 pub fn find_order(n: usize, prereqs: &[[usize; 2]]) -> Vec<usize> {
-    let order = Vec::new();
+    let mut order = Vec::new();
     let mut adj = vec![Vec::new();n];
     for &[a,b] in prereqs {
         adj[b].push(a);
     }
-    let mut state = vec![Unvisited;n];
-    //start with two pointers
-    let mut j = 2;
-    for i in 0..adj.len() {
-        
-        //how am i actually going to do this...
-        adj[i] = Visited;
-        if j>=prereqs.len(){
-            j = 0;
-        }
-        j += 2;
-        // cycle baby
-        if adj[j] == Visited {
+    let mut state = vec![State::Unvisited;n];
+    for i in 0..n {
+        if state[i] == State::Unvisited && !dfs(i, &adj, &mut state, &mut order){
             return Vec::new();
         }
     }
+    order.reverse();
     order
 }
 
 fn dfs(node: usize, adj: &[Vec<usize>], state: &mut [State], order: &mut Vec<usize>)-> bool {
+    match state[node] {
+            // Unvisited => {
+            //      *state[node] = Visiting;
+            //      order.push(node);
+            //  }
+        State::Visiting => return false,
+        State::Done => return true,
+        State::Unvisited => {},
+    }    
+    state[node] = State::Visiting;
+    for &next in &adj[node]{
+        //we recurse seeking that tharr cycle
+        //(cycle, cycle through the univeeeeeeeerse)
+        if !dfs(next, adj, state, order){
+            return false;
+        }
+    }
 
+    state[node]=State::Done;
+    order.push(node);
+    true
 }
 
 #[cfg(test)]
