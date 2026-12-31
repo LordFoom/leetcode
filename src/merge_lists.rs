@@ -14,7 +14,14 @@ pub fn merge_two_lists(
     list1: Option<Box<ListNode>>,
     list2: Option<Box<ListNode>>,
 ) -> Option<Box<ListNode>> {
-    if let Some<list_node>=list1{
+    if let Some<list1_node>=list1{
+        if let Some<list2_node> {
 
+        } else {
+            return lis1;
+        }
+    } else {
+        return list2;
     }
+
 }
