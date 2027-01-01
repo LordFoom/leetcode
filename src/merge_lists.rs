@@ -18,7 +18,7 @@ pub fn merge_two_lists(
         if let Some<list2_node> {
            merge_nodes(list1_node,list2_node);
         } else {
-            return lis1;
+            return list1;
         }
     } else {
         return list2;
